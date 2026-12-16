@@ -60,11 +60,18 @@ public class Validaciones {
         return numero;
     }
 
-    public String validarTexto(Scanner sc) {
+    public String validarTexto(Scanner sc, int minimo, int maximo) {
         String texto = leerNoVacio(sc);
-        if (!texto.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]+")) {
+        boolean longitud = validarLongitud(texto, minimo, maximo);
+
+        if (!texto.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]+" )) {
             System.out.print("Solo se permiten letras, sin números ni caracteres especiales: ");
-            return validarTexto(sc);
+            return validarTexto(sc, minimo, maximo);
+        }
+
+        if (!longitud) {
+            System.out.print("Solo se permiten mínimo " + minimo + " y máximo " + maximo +" caracteres: ");
+            return validarTexto(sc, minimo, maximo);
         }
         return texto;
     }
@@ -116,5 +123,25 @@ public class Validaciones {
         }
         System.out.print("Ingrese una opción correcta (Si/No): ");
         return validarSiNo(sc);
+    }
+
+    public boolean validarLongitud(String texto, int minimo, int maximo){
+        return texto.length()>=minimo && texto.length()<=maximo;
+    }
+
+    public String validarMarca(Scanner sc, int minimo, int maximo) {
+        String texto = leerNoVacio(sc);
+        boolean longitud = validarLongitud(texto, minimo, maximo);
+
+        if (!texto.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ -]+" )) {
+            System.out.print("Solo se permiten letras y guiones, sin números ni otros caracteres especiales: ");
+            return validarMarca(sc, minimo, maximo);
+        }
+
+        if (!longitud) {
+            System.out.print("Solo se permiten mínimo " + minimo + " y máximo " + maximo +" caracteres: ");
+            return validarMarca(sc, minimo, maximo);
+        }
+        return texto;
     }
 }

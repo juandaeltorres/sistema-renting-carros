@@ -176,9 +176,9 @@ public class Utilidades {
         System.out.println("Registrar cliente.");
         nuevoCliente.setCedula(pedirCedulaNueva(registroClientes, sc));
         System.out.print("Nombre: ");
-        nuevoCliente.setNombre(va.validarTexto(sc));
+        nuevoCliente.setNombre(va.validarTexto(sc,2, 30));
         System.out.print("Apellido: ");
-        nuevoCliente.setApellido(va.validarTexto(sc));
+        nuevoCliente.setApellido(va.validarTexto(sc, 2, 30));
         System.out.print("Teléfono: ");
         nuevoCliente.setTelefono(va.validarSoloNumeros(sc));
         System.out.print("Dirección: ");
@@ -255,12 +255,12 @@ public class Utilidades {
             switch (opc) {
                 case 1:
                     System.out.print("Nuevo nombre: ");
-                    cliente.setNombre(va.validarTexto(sc));
+                    cliente.setNombre(va.validarTexto(sc, 2, 30));
                     System.out.println("Nombre actualizado.");
                     break;
                 case 2:
                     System.out.print("Nuevo apellido: ");
-                    cliente.setApellido(va.validarTexto(sc));
+                    cliente.setApellido(va.validarTexto(sc, 2, 30));
                     System.out.println("Apellido actualizado.");
                     break;
                 case 3:
@@ -387,7 +387,7 @@ public class Utilidades {
         }
         String placa = pedirPlacaNueva(registroVehiculos, sc);
         System.out.print("Marca: ");
-        String marca = va.validarTexto(sc);
+        String marca = va.validarMarca(sc, 2, 15);
         System.out.print("Modelo (año 1990-2028): ");
         int modelo = va.validarRango(sc, 1990, 2028); // Acepta solo años razonables para un carro: entre 1990 y 2028
         System.out.print("Precio diario (sin puntos ni comas, ej. 119500): ");
@@ -510,7 +510,7 @@ public class Utilidades {
             switch (opc) {
                 case 1:
                     System.out.print("Nueva marca: ");
-                    vehiculo.setMarca(va.validarTexto(sc));
+                    vehiculo.setMarca(va.validarMarca(sc, 2, 15));
                     System.out.println("Marca actualizada.");
                     break;
                 case 2:
