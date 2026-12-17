@@ -70,7 +70,7 @@ public class Validaciones {
         }
 
         if (!longitud) {
-            System.out.print("Solo se permiten mínimo " + minimo + " y máximo " + maximo + " caracteres: ");
+            System.out.print(armarMensajeLongitud(minimo, maximo, "caracteres"));
             return validarTexto(sc, minimo, maximo);
         }
         return texto;
@@ -94,11 +94,7 @@ public class Validaciones {
         }
 
         if (!longitud) {
-            if (minimo == maximo) {
-                System.out.print("Solo se permiten exactamente " + minimo + " números: ");
-            } else {
-                System.out.print("Solo se permiten mínimo " + minimo + " y máximo " + maximo + " números: ");
-            }
+            System.out.print(armarMensajeLongitud(minimo, maximo, "números"));
             return validarSoloNumeros(sc, minimo, maximo);
         }
         return texto;
@@ -112,7 +108,7 @@ public class Validaciones {
             return validarDireccion(sc, minimo, maximo);
         }
         if (!longitud) {
-            System.out.print("Solo se permiten mínimo " + minimo + " y máximo " + maximo + " caracteres: ");
+            System.out.print(armarMensajeLongitud(minimo, maximo, "caracteres"));
             return validarDireccion(sc, minimo, maximo);
         }
         return texto;
@@ -154,9 +150,17 @@ public class Validaciones {
         }
 
         if (!longitud) {
-            System.out.print("Solo se permiten mínimo " + minimo + " y máximo " + maximo + " caracteres: ");
+            System.out.print(armarMensajeLongitud(minimo, maximo, "caracteres"));
             return validarMarca(sc, minimo, maximo);
         }
         return texto;
+    }
+
+    private String armarMensajeLongitud(int minimo, int maximo, String unidad) {
+        if (minimo == maximo) {
+            return "Solo se permiten exactamente " + minimo + " " + unidad + ": ";
+        } else {
+            return "Solo se permiten mínimo " + minimo + " y máximo " + maximo + " " + unidad + ": ";
+        }
     }
 }
