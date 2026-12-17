@@ -180,11 +180,11 @@ public class Utilidades {
         System.out.print("Apellido: ");
         nuevoCliente.setApellido(va.validarTexto(sc, 2, 30));
         System.out.print("Teléfono: ");
-        nuevoCliente.setTelefono(va.validarSoloNumeros(sc));
+        nuevoCliente.setTelefono(va.validarSoloNumeros(sc, 10,10));
         System.out.print("Dirección: ");
-        nuevoCliente.setDireccion(va.validarDireccion(sc));
+        nuevoCliente.setDireccion(va.validarDireccion(sc, 5, 60));
         System.out.print("Licencia: ");
-        nuevoCliente.setLicenciaConduccion(va.validarAlfanumerico(sc));
+        nuevoCliente.setLicenciaConduccion(va.validarSoloNumeros(sc, 1, 10));
         registroClientes.add(nuevoCliente);
         System.out.println("Cliente registrado correctamente.");
         return registroClientes;
@@ -197,7 +197,7 @@ public class Utilidades {
         do {
             existe = false;
             System.out.print("Cédula: ");
-            cedula = va.validarSoloNumeros(sc);
+            cedula = va.validarSoloNumeros(sc, 1, 10);
             Cliente cliente = buscarCliente(registroClientes, cedula);
 
             if (cliente != null) {
@@ -212,7 +212,7 @@ public class Utilidades {
 
     public Cliente pedirClienteRegistrado(LinkedList<Cliente> registroClientes, Scanner sc) {
         System.out.print("Cédula: ");
-        String cedula = va.validarSoloNumeros(sc);
+        String cedula = va.validarSoloNumeros(sc, 1, 10);
         Cliente cliente = buscarCliente(registroClientes, cedula);
         if (cliente == null) {
             System.out.println("Cliente no encontrado.");
@@ -265,17 +265,17 @@ public class Utilidades {
                     break;
                 case 3:
                     System.out.print("Nuevo teléfono: ");
-                    cliente.setTelefono(va.validarSoloNumeros(sc));
+                    cliente.setTelefono(va.validarSoloNumeros(sc, 10, 10));
                     System.out.println("Teléfono actualizado.");
                     break;
                 case 4:
                     System.out.print("Nueva dirección: ");
-                    cliente.setDireccion(va.validarDireccion(sc));
+                    cliente.setDireccion(va.validarDireccion(sc, 5, 60));
                     System.out.println("Dirección actualizada.");
                     break;
                 case 5:
                     System.out.print("Nueva licencia: ");
-                    cliente.setLicenciaConduccion(va.validarAlfanumerico(sc));
+                    cliente.setLicenciaConduccion(va.validarSoloNumeros(sc,1,10));
                     System.out.println("Licencia actualizada.");
                     break;
                 case 6:
@@ -365,7 +365,7 @@ public class Utilidades {
     public String consultarCliente(LinkedList<Cliente> registroClientes, Scanner sc) {
         System.out.println("Buscar cliente.");
         System.out.print("Cédula: ");
-        String cedula = va.validarSoloNumeros(sc);
+        String cedula = va.validarSoloNumeros(sc, 1,10);
         Cliente cliente = buscarCliente(registroClientes, cedula);
         String texto;
         if (cliente == null) {
