@@ -634,7 +634,6 @@ public class Utilidades {
         vehiculo.setEstado("Alquilado");
         contadorContratos++;
         System.out.println("Contrato registrado correctamente.");
-        System.out.println("ID del contrato: " + id);
         System.out.println(mostrar(nuevoContratoRenting, contratosActivos));
         return contratosActivos;
     }
