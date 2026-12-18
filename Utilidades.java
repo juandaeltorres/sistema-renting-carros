@@ -418,7 +418,7 @@ public class Utilidades {
             existe = false;
             System.out.print("Placa: ");
             // La placa se guarda en mayúscula para que se muestre siempre igual
-            placa = va.validarAlfanumerico(sc).toUpperCase();
+            placa = va.validarPlaca(sc);
 
             for (Vehiculo v : registroVehiculos) {
                 if (placa.equalsIgnoreCase(v.getPlaca())) {
@@ -464,7 +464,7 @@ public class Utilidades {
     public String consultarVehiculo(LinkedList<Vehiculo> registroVehiculos, Scanner sc) {
         System.out.println("Buscar vehículo.");
         System.out.print("Placa: ");
-        String placa = va.validarAlfanumerico(sc);
+        String placa = va.validarPlaca(sc);
         Vehiculo vehiculo = buscarPlaca(registroVehiculos, placa);
         String texto;
         if (vehiculo == null) {
@@ -478,7 +478,7 @@ public class Utilidades {
     public LinkedList<Vehiculo> modificarVehiculo(LinkedList<Vehiculo> registroVehiculos, Scanner sc) {
         System.out.println("Modificar vehículo.");
         System.out.print("Placa: ");
-        String placa = va.validarAlfanumerico(sc);
+        String placa = va.validarPlaca(sc);
         Vehiculo vehiculo = buscarPlaca(registroVehiculos, placa);
 
         if (vehiculo == null) {
@@ -562,7 +562,7 @@ public class Utilidades {
     public LinkedList<Vehiculo> eliminarVehiculo(LinkedList<Vehiculo> registroVehiculos, Scanner sc) {
         System.out.println("Eliminar vehículo.");
         System.out.print("Placa: ");
-        String placa = va.validarAlfanumerico(sc);
+        String placa = va.validarPlaca(sc);
         Vehiculo vehiculo = buscarPlaca(registroVehiculos, placa);
 
         if (vehiculo == null) {
@@ -650,7 +650,7 @@ public class Utilidades {
 
     public Vehiculo pedirVehiculoDisponible(LinkedList<Vehiculo> registroVehiculos, Scanner sc) {
         System.out.print("Placa: ");
-        String placa = va.validarAlfanumerico(sc);
+        String placa = va.validarPlaca(sc);
         Vehiculo vehiculo = buscarPlaca(registroVehiculos, placa);
 
         if (vehiculo == null) {

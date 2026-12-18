@@ -4,6 +4,7 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
+
 public class Validaciones {
 
     private final DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/uuuu")
@@ -162,5 +163,14 @@ public class Validaciones {
         } else {
             return "Solo se permiten mínimo " + minimo + " y máximo " + maximo + " " + unidad + ": ";
         }
+    }
+
+    public String validarPlaca(Scanner sc){
+        String texto = leerNoVacio(sc).toUpperCase();
+        if (!texto.matches("[A-Z]{3}[0-9]{3}")) {
+            System.out.print("La placa debe contener exactamente 3 letras seguidas de 3 números (ABC123): ");
+            return validarPlaca(sc);
+        }
+        return texto;
     }
 }
