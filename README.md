@@ -79,11 +79,23 @@ Todas las entradas se validan con métodos **recursivos** de la clase `Validacio
 - Ningún campo puede quedar vacío.
 - Números con `try-catch` (`NumberFormatException`) y fechas con `try-catch` (`DateTimeParseException`), en formato DD/MM/AAAA.
 - Opciones de menú controladas por rango.
-- Nombre, apellido y marca: solo letras. Cédula y teléfono: solo números. Placa y licencia: sin caracteres especiales; la placa se guarda en mayúscula. Dirección: letras, números y los símbolos `# - . , /`.
 - Modelo: año entre 1990 y 2028. Precio diario, capacidad del maletero y días: mayores que cero.
 - Tracción, combustible y transmisión se escogen de un menú, para guardar solo los valores permitidos.
 - Fecha de inicio: no puede ser anterior a la fecha actual.
 - El registro de un vehículo se puede cancelar con la opción 0.
+
+Longitud y formato de los campos de texto.
+| Campo|Mínimo|Máximo|Tipo|
+|---|---|---|---|
+|Nombre|2 |30 |Letras |
+|Apellido|2 |30 |Letras |
+|Cédula|1 |10 |Números|
+|Teléfono|10|10 |Números|
+|Dirección|5 |60 |Alfanumérico y `# - . , /`|
+|Licencia|1|10|Números |
+|Placa|6|6|Formato ABC123|
+|Marca|2 |15|Letras, espacios y -|
+|Id Contrato|1|8|Números|
 
 ## Informe general
 
