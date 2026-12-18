@@ -627,7 +627,7 @@ public class Utilidades {
         String fechaFinal = fechaFinalLocalDate.format(formatoFecha);
         float valorDia = vehiculo.getPrecioDiario();
         float valorTotal = calcularValor(dias, valorDia);
-        String id = "C" + contadorContratos;
+        String id = String.valueOf(contadorContratos);
         ContratoRenting nuevoContratoRenting = new ContratoRenting(id, cedula, placa, fechaInicial, fechaFinal, dias,
                 valorTotal);
         contratosActivos.offer(nuevoContratoRenting);
@@ -699,13 +699,13 @@ public class Utilidades {
     public ContratoRenting buscarContrato(Queue<ContratoRenting> contratosActivos,
             Stack<ContratoRenting> contratosFinalizados, String idContrato) {
         for (ContratoRenting c : contratosActivos) {
-            if (c.getIdContrato().equalsIgnoreCase(idContrato)) {
+            if (c.getIdContrato().equals(idContrato)) {
                 return c;
             }
         }
 
         for (ContratoRenting c : contratosFinalizados) {
-            if (c.getIdContrato().equalsIgnoreCase(idContrato)) {
+            if (c.getIdContrato().equals(idContrato)) {
                 return c;
             }
         }
@@ -733,8 +733,8 @@ public class Utilidades {
     public String consultarContrato(Queue<ContratoRenting> contratosActivos,
             Stack<ContratoRenting> contratosFinalizados, Scanner sc) {
         System.out.println("Buscar contrato.");
-        System.out.print("Id del contrato (ej. C1): ");
-        String idContrato = va.validarAlfanumerico(sc);
+        System.out.print("Id del contrato: ");
+        String idContrato = va.validarSoloNumeros(sc, 1, 8);
         ContratoRenting contrato = buscarContrato(contratosActivos, contratosFinalizados, idContrato);
         String texto;
         if (contrato == null) {
@@ -748,8 +748,8 @@ public class Utilidades {
     public Queue<ContratoRenting> modificarContrato(Queue<ContratoRenting> contratosActivos,
             Stack<ContratoRenting> contratosFinalizados, LinkedList<Vehiculo> registroVehiculos, Scanner sc) {
         System.out.println("Modificar contrato.");
-        System.out.print("Id del contrato (ej. C1): ");
-        String idContrato = va.validarAlfanumerico(sc);
+        System.out.print("Id del contrato:: ");
+        String idContrato = va.validarSoloNumeros(sc, 1, 8);
         ContratoRenting contrato = buscarContrato(contratosActivos, contratosFinalizados, idContrato);
 
         if (contrato == null) {
@@ -821,8 +821,8 @@ public class Utilidades {
     public Queue<ContratoRenting> finalizarContrato(Queue<ContratoRenting> contratosActivos,
             Stack<ContratoRenting> contratosFinalizados, LinkedList<Vehiculo> registroVehiculos, Scanner sc) {
         System.out.println("Finalizar contrato.");
-        System.out.print("Id del contrato (ej. C1): ");
-        String idContrato = va.validarAlfanumerico(sc);
+        System.out.print("Id del contrato: ");
+        String idContrato = va.validarSoloNumeros(sc, 1, 8);
         ContratoRenting contrato = buscarContrato(contratosActivos, contratosFinalizados, idContrato);
 
         if (contrato == null) {
